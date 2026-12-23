@@ -10,6 +10,12 @@
         argv: [grep, -qE, '^deb .*(debian|ubuntu)', /etc/apt/sources.list]
       changed_when: false
 
+    - name: Check each repository is declared once
+      ansible.builtin.command: grep -rlE 'deb.debian.org|archive.ubuntu.com' /etc/apt/sources.list.d
+      register: __duplicates
+      changed_when: false
+      failed_when: __duplicates.stdout | length > 0
+
     - name: Check apt can use them
       ansible.builtin.apt:
         update_cache: true

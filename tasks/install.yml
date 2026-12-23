@@ -6,6 +6,14 @@
     mode: "0644"
   notify: Update apt cache
 
+# Ubuntu 24+ and Debian 13+ are installed with these files: each repository would be declared twice
+- name: "Remove the sources of the distribution"
+  ansible.builtin.file:
+    path: "/etc/apt/sources.list.d/{{ ansible_facts.distribution | lower }}.sources"
+    state: absent
+  notify: Update apt cache
+  when: apt_sources_remove_default_sources | bool
+
 - name: "Allow release change"
   ansible.builtin.template:
     src: releaseinfochange.j2

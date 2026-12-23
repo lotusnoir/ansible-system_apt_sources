@@ -54,6 +54,7 @@ See [variables](/defaults/main.yml) for the full list with raw defaults.
 | Variable | Default | Description |
 |----------|---------|--------------|
 | `apt_sources_update_cache` | `true` | Run `apt update` at the end of the role. |
+| `apt_sources_remove_default_sources` | `true` | Remove `/etc/apt/sources.list.d/ubuntu.sources` (Ubuntu 24+) or `debian.sources` (Debian 13+): these repositories are already in `sources.list`. Only the components of `apt_sources_*_components` remain: add `universe` if you use it. |
 | `apt_sources_remove_release_change_alert` | `false` | Deploy `/etc/apt/apt.conf.d/99releaseinfochange` to bypass apt's interactive prompt/error when a suite's release info changes (useful for unattended upgrades across point releases). |
 | `apt_sources_remove_bookworm_firmare_alert` | `false` | Deploy `/etc/apt/apt.conf.d/no-bookworm-firmware.conf` to silence the Debian 12+ non-free-firmware source-list warning. |
 | `apt_sources_exclude_man` | `false` | Deploy dpkg config to skip installing man pages/docs with packages (combined with `apt_sources_include_locales` in the same `01_nodoc` file). |
@@ -80,6 +81,7 @@ No internal/OS-specific variables are loaded for this role (no `vars/*.yml` file
 
 ```text
 /etc/apt/sources.list                              (always rewritten)
+/etc/apt/sources.list.d/{ubuntu,debian}.sources     (removed if apt_sources_remove_default_sources)
 /etc/apt/apt.conf.d/99releaseinfochange             (if apt_sources_remove_release_change_alert)
 /etc/apt/apt.conf.d/no-bookworm-firmware.conf       (if apt_sources_remove_bookworm_firmare_alert)
 /etc/dpkg/dpkg.cfg.d/01_nodoc                       (if apt_sources_exclude_man or apt_sources_include_locales set)

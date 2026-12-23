@@ -5,6 +5,9 @@ apt_sources_archive_types:
 
 apt_sources_update_cache: true
 
+# Remove /etc/apt/sources.list.d/{ubuntu,debian}.sources, replaced by /etc/apt/sources.list
+apt_sources_remove_default_sources: true
+
 # Specific to Debian
 apt_sources_debian_components:
   - main

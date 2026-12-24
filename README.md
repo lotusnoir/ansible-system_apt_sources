@@ -28,6 +28,20 @@ none
 | Ubuntu | jammy, noble, resolute |
 | Debian | bullseye, bookworm, trixie |
 
+## Benchmark
+
+Mean time spent in the role during its CI tests, in a container. The second run has nothing to change.
+
+| Distribution | First run | Second run | Tests |
+|--------------|----------:|-----------:|------:|
+| debian11 | 34.9 s | 21.6 s | 1 |
+| debian12 | 36.4 s | 23.7 s | 1 |
+| debian13 | 36.1 s | 24.0 s | 1 |
+| ubuntu22 | 9.7 s | 8.7 s | 1 |
+| ubuntu24 | 32.9 s | 25.2 s | 1 |
+| ubuntu26 | 31.4 s | 27.1 s | 1 |
+| **Mean** | **30.2 s** | **21.7 s** | 6 |
+
 ## Role variables
 
 See [variables](/defaults/main.yml) for the full list with raw defaults.
@@ -37,7 +51,7 @@ See [variables](/defaults/main.yml) for the full list with raw defaults.
 | Variable | Default | Description |
 |----------|---------|--------------|
 | `apt_sources_archive_types` | `[deb, deb-src]` | Archive types rendered for each entry (binary and/or source packages). |
-| `apt_sources_debian_components` | `[main]` | Debian components to enable (e.g. add `contrib`, `non-free`). |
+| `apt_sources_debian_components` | `[main]` | Debian components to enable (e.g. add `contrib`, `non-free-firmware`), also for the security, updates and backports repositories. |
 | `apt_sources_debian_distribution` | `{{ ansible_facts.distribution_release }}` | Debian suite/codename used to build each sources.list line. |
 | `apt_sources_debian_repository_url` | `http://deb.debian.org` | Base mirror URL for Debian packages. |
 | `apt_sources_debian_debug_repository_url` | `http://debug.mirrors.debian.org` | Base mirror URL for the Debian debug symbols repository (used when `apt_sources_enable_debug` is true). |

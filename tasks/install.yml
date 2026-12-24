@@ -88,3 +88,7 @@
     state: absent
   notify: Update apt cache
   when: not apt_sources_no_backports_kernel | bool
+
+# The next roles must find the packages of the new repositories
+- name: "Update the package lists now"
+  ansible.builtin.meta: flush_handlers

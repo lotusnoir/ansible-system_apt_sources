@@ -4,13 +4,13 @@
 {%   for item in apt_sources_archive_types %}
 {{ item }} {{ apt_sources_debian_repository_url }}/{{ ansible_facts.distribution|lower }} {{ apt_sources_debian_distribution }} {{ apt_sources_debian_components|join (' ') }}
 {%     if apt_sources_enable_backports %}
-{{ item }} {{ apt_sources_debian_repository_url }}/{{ ansible_facts.distribution|lower }} {{ ansible_facts.distribution_release|lower }}-backports main
+{{ item }} {{ apt_sources_debian_repository_url }}/{{ ansible_facts.distribution|lower }} {{ ansible_facts.distribution_release|lower }}-backports {{ apt_sources_debian_components|join (' ') }}
 {%     endif %}
 {%     if apt_sources_enable_security %}
 {%          if ansible_facts.distribution_major_version | int < 11 %}
-{{ item }} {{ apt_sources_debian_repository_url }}/{{ ansible_facts.distribution|lower }}-security {{ apt_sources_debian_distribution }}/updates main
+{{ item }} {{ apt_sources_debian_repository_url }}/{{ ansible_facts.distribution|lower }}-security {{ apt_sources_debian_distribution }}/updates {{ apt_sources_debian_components|join (' ') }}
 {%          else %}
-{{ item }} {{ apt_sources_debian_repository_url }}/{{ ansible_facts.distribution|lower }}-security {{ apt_sources_debian_distribution }}-security main
+{{ item }} {{ apt_sources_debian_repository_url }}/{{ ansible_facts.distribution|lower }}-security {{ apt_sources_debian_distribution }}-security {{ apt_sources_debian_components|join (' ') }}
 {%          endif %}
 {%     endif %}
 {%     if apt_sources_enable_updates %}
